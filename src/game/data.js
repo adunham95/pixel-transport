@@ -852,6 +852,20 @@ export const TYPE_LABEL = {
   secure: "Valuables",
   tour: "Tourists",
 };
+// what a job is, picked when it turns up and shown after its type ("Bulk: iron ore"). Batches of
+// bulk and groups of tourists share one. Lucky cargo has none until it's opened, and superloads
+// and celebrities have their own names.
+export const CARGO_NAMES = {
+  pax: ["commuters", "a school trip", "a family on holiday", "business travellers", "students heading home", "a choir on tour", "hikers", "a wedding party", "a football team", "retirees", "a film crew", "visiting grandparents"],
+  cargo: ["crates of apples", "flat-pack furniture", "bicycles", "potted plants", "boxes of books", "tinned soup", "washing machines", "rolls of fabric", "toys", "garden tools", "cheese wheels", "kitchen tiles", "paint tins", "sacks of flour"],
+  container: ["sneakers", "televisions", "frozen fish", "coffee beans", "car parts", "laptops", "bananas", "furniture", "sports gear", "solar panels", "olive oil", "wine"],
+  fuel: ["diesel", "petrol", "jet fuel", "heating oil", "propane", "kerosene", "biodiesel", "lubricating oil"],
+  bulk: ["coal", "iron ore", "grain", "gravel", "sand", "wood chips", "limestone", "fertilizer", "salt", "scrap metal", "potash", "copper ore"],
+  mail: ["letters", "parcels", "postcards", "birthday cards", "catalogues", "magazines", "a sack of fan mail", "registered post", "small parcels", "seed packets"],
+  wide: ["a wind turbine blade", "a boat hull", "a steel bridge beam", "a farm combine", "a prefab house", "a big transformer", "an excavator", "a water tank", "a glulam roof truss", "a mining dump truck"],
+  secure: ["gold bars", "banknotes", "diamonds", "museum artifacts", "rare coins", "a crown jewel", "election ballots", "a priceless violin", "signed contracts", "a secret prototype"],
+  tour: ["sightseers", "honeymooners", "a coach party", "backpackers", "birdwatchers", "photographers", "a cruise group", "a history club"],
+};
 // maglev express lines: each is a list of towns, joined in order by an elevated guideway.
 // Maglev trains only run on these and only stop at their towns.
 export const MAGLEV_LINES = [

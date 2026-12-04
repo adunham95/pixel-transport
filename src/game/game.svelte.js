@@ -1,4 +1,4 @@
-import { SCALE, CITIES, RAILS, ROADS, ROAD_OFF, LANE, roadSide, ENGINES, CARS, PLANES, BOATS, BARGES, TRUCKS, TRAILERS, LEVELS, RATES, SPEED, CITY_PRICE, START_CITIES, JOB_TYPES, MAGLEV_LINES, HQ, WEAR, MAIL, WIDE, CONTAINER, SECURE, GROWTH, SIZE_NAME, DEPOT, TYPE_LABEL, CONTRACTS, SUPERLOAD, ESCORT_LABEL, BREAKDOWN, PROTOTYPE, CELEB, TOURISTS, PROJECTS, CONTINENTS, LUCKY, WEATHER, USED, RESCUE, LINES, LINE_COLORS, ENERGY } from './data.js';
+import { SCALE, CITIES, RAILS, ROADS, ROAD_OFF, LANE, roadSide, ENGINES, CARS, PLANES, BOATS, BARGES, TRUCKS, TRAILERS, LEVELS, RATES, SPEED, CITY_PRICE, START_CITIES, JOB_TYPES, MAGLEV_LINES, HQ, WEAR, MAIL, WIDE, CONTAINER, SECURE, GROWTH, SIZE_NAME, DEPOT, TYPE_LABEL, CONTRACTS, SUPERLOAD, ESCORT_LABEL, BREAKDOWN, PROTOTYPE, CELEB, TOURISTS, PROJECTS, CONTINENTS, LUCKY, CARGO_NAMES, WEATHER, USED, RESCUE, LINES, LINE_COLORS, ENERGY } from './data.js';
 import { seaLane } from '../map/sea.js';
 
 const KEY = 'pixel-transport-save-v1';
@@ -342,7 +342,18 @@ function makeJob(g, from, forceTo, forceType) {
   const pay = Math.round((10 + dist(from, to) * RATES[type]) * (1 + 0.1 * (townSize(from, g) - 1) + boostAt(from, 'pay', g)) * (type === 'tour' ? 1 + sightOf(to, g) : 1));
   const j = { id: g.nextId++, type, from, to, pay };
   if (LUCKY.types.includes(type) && Math.random() < LUCKY.chance) j.lucky = true;
+  else j.what = pick(CARGO_NAMES[type]);
   return j;
+}
+
+function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+// what a job is ("iron ore", "honeymooners"), or null for lucky cargo, superloads and celebrities.
+// Jobs from saves before names had none, so they get one that stays put, from their id.
+export function jobWhat(j) {
+  if (j.lucky || j.escort || j.celeb) return null;
+  const list = CARGO_NAMES[j.type];
+  return j.what ?? (list ? list[(j.id * 2654435761 >>> 0) % list.length] : null);
 }
 
 function newVehicle(g, kind, model, city, cars) {
